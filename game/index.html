@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram Forge — a 90-second word-forging game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>ANAGRAM FORGE</h1>
+    <p class="subtitle">Forge words from seven tiles before the fire dies — 90 seconds on the clock.</p>
+  </header>
+
+  <div id="hud">
+    <div class="stat"><div class="label">Score</div><div class="value" id="score">0</div></div>
+    <div class="stat hot"><div class="label">Time left</div><div class="value" id="timer">1:30</div></div>
+    <div class="stat"><div class="label">Words forged</div><div class="value" id="count">0</div></div>
+  </div>
+
+  <div id="chain">Forge your first word to light the chain.</div>
+
+  <div id="tiles" aria-label="Letter tiles"></div>
+  <div id="wordline"><span id="current"></span><span class="cursor">▌</span></div>
+  <div id="feedback" role="status"></div>
+
+  <div id="controls">
+    <button id="forge" class="primary">Forge word ⏎</button>
+    <button id="clear">Clear</button>
+    <button id="shuffle">Shuffle tiles</button>
+    <button id="howto">How to play</button>
+  </div>
+
+  <div id="found">
+    <h2>Forged words</h2>
+    <div id="foundwords"><span class="empty">No words forged yet — type a word with the tiles above.</span></div>
+  </div>
+</div>
+
+<div id="howto-overlay" class="overlay hidden">
+  <div class="panel">
+    <h2>HOW TO PLAY</h2>
+    <p><b>Anagram Forge</b> is a 90-second race against the fire. You get <b>7 letter tiles</b>. Type words of <b>3 or more letters</b> using only those tiles.</p>
+    <ul>
+      <li><b>Forge a word:</b> type it (or click the tiles) and press <kbd>Enter</kbd>. Its letters <b>melt away</b> and fresh letters drop in from the well — the rack never runs dry.</li>
+      <li><b>Masterwork:</b> use all 7 tiles in one word and its points are <b>tripled</b>.</li>
+      <li><b>Chain:</b> start a word with the <b>last letter</b> of the word before it for <b>+50% points</b>. Keep the chain alive!</li>
+      <li>Longer words and rarer letters score more. A word already forged, or not in the list, bounces off — the game tells you why.</li>
+    </ul>
+    <p>Controls: type letters on the keyboard, click tiles to add them, <kbd>Enter</kbd> to forge, <kbd>Backspace</kbd> to undo a letter, <kbd>Esc</kbd> to clear.</p>
+    <div class="actions"><button id="close-howto" class="primary">Got it — back to the forge</button></div>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="panel">
+    <h2>TIME'S UP — THE FIRE DIES</h2>
+    <div class="bigscore" id="final-score">0</div>
+    <div class="stats" id="final-stats"></div>
+    <div class="actions"><button id="again" class="primary">Play again</button></div>
+  </div>
+</div>
+
+<script src="./words.js"></script>
+<script src="./game.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
